@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CalcPro Studio | CodeAlpha Task 02</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="app-shell">
+        <!-- Calculator Card -->
+        <section class="calculator-card" aria-label="Calculator">
+            <header class="calc-header">
+                <span class="badge">CodeAlpha • Task 02</span>
+                <div class="header-actions">
+                    <button id="sci-toggle" class="pill-btn" title="Toggle Scientific Functions">ƒ(x) Sci</button>
+                    <button id="history-toggle" class="icon-btn" title="Toggle History"
+                        aria-label="Toggle History">🕒</button>
+                    <button id="theme-toggle" class="icon-btn" title="Switch Theme"
+                        aria-label="Switch Theme">☀️</button>
+                </div>
+            </header>
+
+            <!-- Display Screen -->
+            <div class="display-screen">
+                <div class="display-top">
+                    <span id="expression" class="expression" aria-live="polite"></span>
+                    <button id="copy-btn" class="copy-btn" title="Copy Result">Copy</button>
+                </div>
+                <div id="result" class="result" aria-live="assertive">0</div>
+                <div id="live-preview" class="live-preview"></div>
+            </div>
+
+            <!-- Scientific Row (Collapsible) -->
+            <div id="sci-keypad" class="sci-keypad hidden">
+                <button data-sci="sin">sin</button>
+                <button data-sci="cos">cos</button>
+                <button data-sci="tan">tan</button>
+                <button data-sci="sqrt">√</button>
+                <button data-sci="sq">x²</button>
+                <button data-sci="pi">π</button>
+            </div>
+
+            <!-- Main Keypad -->
+            <div class="keypad">
+                <button class="btn-util" data-action="clear" data-key="Escape">AC</button>
+                <button class="btn-util" data-action="backspace" data-key="Backspace">⌫</button>
+                <button class="btn-util" data-action="percent" data-key="%">%</button>
+                <button class="btn-op" data-op="/" data-key="/">÷</button>
+
+                <button data-num="7" data-key="7">7</button>
+                <button data-num="8" data-key="8">8</button>
+                <button data-num="9" data-key="9">9</button>
+                <button class="btn-op" data-op="*" data-key="*">×</button>
+
+                <button data-num="4" data-key="4">4</button>
+                <button data-num="5" data-key="5">5</button>
+                <button data-num="6" data-key="6">6</button>
+                <button class="btn-op" data-op="-" data-key="-">−</button>
+
+                <button data-num="1" data-key="1">1</button>
+                <button data-num="2" data-key="2">2</button>
+                <button data-num="3" data-key="3">3</button>
+                <button class="btn-op" data-op="+" data-key="+">+</button>
+
+                <button class="btn-util" data-action="sign">±</button>
+                <button data-num="0" data-key="0">0</button>
+                <button data-num="." data-key=".">.</button>
+                <button class="btn-equals" data-action="equals" data-key="Enter">=</button>
+            </div>
+
+            <footer class="keyboard-hint">
+                ⌨️ Full keyboard shortcuts enabled (<code>0–9</code>, <code>+ − × ÷</code>, <code>Enter</code>,
+                <code>Esc</code>)
+            </footer>
+        </section>
+
+        <!-- History Panel -->
+        <aside id="history-panel" class="history-panel" aria-label="Calculation History">
+            <div class="history-header">
+                <h2>History</h2>
+                <button id="clear-history" class="clear-hist-btn">Clear</button>
+            </div>
+            <ul id="history-list" class="history-list">
+                <li class="empty-history">No calculations yet</li>
+            </ul>
+        </aside>
+    </main>
+
+    <div id="toast" class="toast" role="status"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
